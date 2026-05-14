@@ -1,0 +1,31 @@
+{% extends 'loja/base.html' %}
+
+{% block title %}{{ vendedor.nome }} | Loja Online{% endblock %}
+
+{% block content %}
+    <section class="seller-panel">
+        <h1>{{ vendedor.nome }}</h1>
+        <p class="lead">{{ vendedor.descricao }}</p>
+        <p class="meta">Vendedor inscrito desde {{ vendedor.data_de_criacao|date:"d/m/Y" }}.</p>
+    </section>
+
+    <section class="page-heading">
+        <h2>Artigos deste vendedor</h2>
+    </section>
+
+    {% if artigos %}
+        <section class="grid" aria-label="Artigos de {{ vendedor.nome }}">
+            {% for artigo in artigos %}
+                <article class="card">
+                    <a class="tag" href="{% url 'loja:artigos_por_categoria' artigo.categoria.id %}">{{ artigo.categoria.nome }}</a>
+                    <h3>{{ artigo.nome }}</h3>
+                    <span class="price">{{ artigo.preco }} EUR</span>
+                    <p>{{ artigo.descricao }}</p>
+                    <p class="meta">Publicado em {{ artigo.data_de_criacao|date:"d/m/Y" }}.</p>
+                </article>
+            {% endfor %}
+        </section>
+    {% else %}
+        <p class="empty">Este vendedor ainda nao publicou artigos.</p>
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends 'loja/base.html' %}
+
+{% block title %}{{ categoria.nome }} | Loja Online{% endblock %}
+
+{% block content %}
+    <section class="page-heading">
+        <h1>{{ categoria.nome }}</h1>
+        <p class="lead">{{ categoria.descricao }}</p>
+    </section>
+
+    {% if artigos %}
+        <section class="grid" aria-label="Artigos da categoria {{ categoria.nome }}">
+            {% for artigo in artigos %}
+                <article class="card">
+                    <h2>{{ artigo.nome }}</h2>
+                    <span class="price">{{ artigo.preco }} EUR</span>
+                    <p>{{ artigo.descricao }}</p>
+                    <p class="meta">
+                        Publicado em {{ artigo.data_de_criacao|date:"d/m/Y" }} por
+                        <a href="{% url 'loja:perfil_vendedor' artigo.vendedor.id %}">{{ artigo.vendedor.nome }}</a>
+                    </p>
+                </article>
+            {% endfor %}
+        </section>
+    {% else %}
+        <p class="empty">Ainda nao existem artigos nesta categoria.</p>
+    {% endif %}
+{% endblock %}

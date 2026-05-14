@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Loja Online{% endblock %}</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --bg: #f7f4ef;
+            --surface: #ffffff;
+            --ink: #202124;
+            --muted: #62666d;
+            --line: #ded8cf;
+            --accent: #0f766e;
+            --accent-soft: #dff3ef;
+            --price: #9a3412;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.5;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .site-header {
+            background: var(--surface);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .container {
+            width: min(1120px, calc(100% - 32px));
+            margin: 0 auto;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            min-height: 72px;
+        }
+
+        .brand {
+            color: var(--ink);
+            font-size: 1.35rem;
+            font-weight: 700;
+        }
+
+        .category-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: flex-end;
+        }
+
+        .category-nav a {
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            color: var(--ink);
+            padding: 6px 12px;
+            background: #fbfaf8;
+            font-size: 0.92rem;
+        }
+
+        main {
+            padding: 40px 0;
+        }
+
+        .page-heading {
+            margin-bottom: 28px;
+        }
+
+        h1,
+        h2,
+        h3,
+        p {
+            margin-top: 0;
+        }
+
+        h1 {
+            font-size: clamp(2rem, 4vw, 3.4rem);
+            line-height: 1.05;
+            margin-bottom: 12px;
+        }
+
+        .lead {
+            color: var(--muted);
+            max-width: 720px;
+            font-size: 1.08rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 18px;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 20px;
+            min-height: 100%;
+        }
+
+        .card h2,
+        .card h3 {
+            font-size: 1.18rem;
+            margin-bottom: 8px;
+        }
+
+        .meta {
+            color: var(--muted);
+            font-size: 0.94rem;
+            margin-bottom: 12px;
+        }
+
+        .price {
+            color: var(--price);
+            display: block;
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .tag {
+            display: inline-flex;
+            border-radius: 999px;
+            background: var(--accent-soft);
+            color: #115e59;
+            font-size: 0.86rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            margin-bottom: 12px;
+        }
+
+        .seller-panel {
+            background: var(--surface);
+            border-top: 4px solid var(--accent);
+            border-radius: 8px;
+            padding: 24px;
+            margin-bottom: 28px;
+        }
+
+        .empty {
+            background: var(--surface);
+            border: 1px dashed var(--line);
+            border-radius: 8px;
+            color: var(--muted);
+            padding: 24px;
+        }
+
+        @media (max-width: 720px) {
+            .nav {
+                align-items: flex-start;
+                flex-direction: column;
+                padding: 18px 0;
+            }
+
+            .category-nav {
+                justify-content: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container nav">
+            <a class="brand" href="{% url 'loja:lista_artigos' %}">Loja Online</a>
+            <nav class="category-nav" aria-label="Categorias">
+                {% for categoria in categorias %}
+                    <a href="{% url 'loja:artigos_por_categoria' categoria.id %}">{{ categoria.nome }}</a>
+                {% endfor %}
+            </nav>
+        </div>
+    </header>
+    <main>
+        <div class="container">
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+</body>
+</html>
